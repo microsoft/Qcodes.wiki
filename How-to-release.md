@@ -29,3 +29,4 @@ twine upload -r pypitest dist/*
 ```
 twine upload -r pypi dist/*
 ```
+- [ ] Update zenodo doi link in readme to point to latest release
