@@ -30,3 +30,23 @@ twine upload -r pypitest dist/*
 twine upload -r pypi dist/*
 ```
 - [ ] Update zenodo doi link in readme to point to latest release
+
+
+This assumes that you have a .pypirc file with config like this. You also need the right pypi permissions
+Ask someone if you dont
+
+```
+[distutils]
+index-servers =
+  pypi
+  pypitest
+
+[pypi]
+username=myusername
+password=mypassword
+
+[pypitest]
+repository=https://test.pypi.org/legacy/
+username=myusername
+password=mypassword
+```
