@@ -31,6 +31,7 @@ twine upload -r pypi dist/*
 ```
 - [ ] Update zenodo doi link in readme to point to latest release
 
+Finally put an announcement with links to the changelog in Slack and send a mail to `QCODES-NEWS@LISTS.RESEARCH.MICROSOFT.COM`
 
 This assumes that you have a .pypirc file with config like this. You also need the right pypi permissions
 Ask someone if you dont
