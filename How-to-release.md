@@ -7,7 +7,7 @@
 - [ ] Create release on github + pastse changelog into release description
 
 
-- [ ] build locally: 
+- [ ] build locally (make sure you have `wheel` installed): 
 
 ```
 python setup.py sdist bdist_wheel
