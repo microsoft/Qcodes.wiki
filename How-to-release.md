@@ -13,7 +13,7 @@
 python setup.py sdist bdist_wheel
 ``` 
 
-- [ ] upload to pypitest
+- [ ] upload to pypitest. Make sure that you have the right repository configured in your `~/.pypirc` file. The repository for `[pypitest]` should be set as `repository=https://test.pypi.org/legacy/`.
 
 ```
 twine upload -r pypitest dist/*
