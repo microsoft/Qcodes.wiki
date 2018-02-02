@@ -1,9 +1,9 @@
-- [ ] create branch release/version
-- [ ] Update changelogs in /changes/version.rst `git log <lastrelease>..HEAD` is useful to print all changes since last release
-- [ ] Update index in in /changes/index.rst
+- [ ] create branch `release/version`
+- [ ] Update changelogs in docs/changes/version.rst `git log <lastrelease>..HEAD` is useful to print all changes since last release
+- [ ] Update index in in docs/changes/index.rst
 - [ ] Bump python version in qcodes/version.py
 - [ ] OPEN PR
-- [ ] Squash into one commit: release/version
+- [ ] Squash into one commit: release/version and merge
 - [ ] Create release on github + pastse changelog into release description
 
 
