@@ -24,7 +24,7 @@ twine upload -r pypitest dist/*
 ```
 
 
-- [ ] check all is good in pypi
+- [ ] check all is good in pypi (https://testpypi.python.org/pypi)
 - [ ] double check that the doi points to the release page
 
 - [ ] finally release to pypi
