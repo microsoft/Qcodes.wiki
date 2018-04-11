@@ -1,5 +1,7 @@
 Start by making a clean checkout of the latest/current `master`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
 
+cd into that new folder, activate your python 3.6 environment, and then do the following:
+
 - [ ] create branch `release/version`
 - [ ] Update changelogs in docs/changes/version.rst `git log <lastrelease>..HEAD` is useful to print all changes since last release
 - [ ] Update index in in docs/changes/index.rst
