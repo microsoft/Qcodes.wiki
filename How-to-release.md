@@ -17,7 +17,12 @@ cd into that new folder, activate your python 3.6 environment, and then do the f
 python setup.py sdist bdist_wheel
 ``` 
 
+
+- [ ] Setup a fresh test environment and install the the package from the newly generated wheel/sdist into this environment. Make sure to navigate away from the qcodes source checkout and run qcodes.test() from a python shell verifying that the tests also pass in this way. 
+
 - [ ] upload to pypitest. Make sure that you have the right repository configured in your `~/.pypirc` file. The repository for `[pypitest]` should be set as `repository=https://test.pypi.org/legacy/`.
+
+
 
 ```
 twine upload -r pypitest dist/*
