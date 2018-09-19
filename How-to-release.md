@@ -44,6 +44,7 @@ that will prompt you for your password. Then do
 ```
 twine upload --repository-url https://test.pypi.org/legacy/
 ```
+Use the `--skip-existing` flag if `twine upload` fails with `HTTPError: 400 Client Error: File already exists.`
 
 - [ ] check all is good in pypi (https://testpypi.python.org/pypi)
 - [ ] double check that the doi points to the release page
@@ -58,7 +59,7 @@ twine upload -r pypi dist/*
 
 Finally put an announcement with links to the changelog in Slack and send a mail to `QCODES-NEWS@LISTS.RESEARCH.MICROSOFT.COM`
 
-This assumes that you have a .pypirc file with config like this. You also need the right pypi permissions
+This assumes that you have a .pypirc file with config like this (NOTE: may not work on Windows. The keyring approach described above is probably better on Windows). You also need the right pypi permissions
 Ask someone if you dont
 
 ```
