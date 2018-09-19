@@ -36,7 +36,14 @@ Make sure to now navigate away from the qcodes source checkout and run qcodes.te
 ```
 twine upload -r pypitest dist/*
 ```
-
+if the above fails with a 403 authentication error, try first `pip install keyring` and then adding your user and username
+```
+keyring set https://test.pypi.org/legacy/ <user-name>
+```
+that will prompt you for your password. Then do
+```
+twine upload --repository-url https://test.pypi.org/legacy/
+```
 
 - [ ] check all is good in pypi (https://testpypi.python.org/pypi)
 - [ ] double check that the doi points to the release page
