@@ -8,7 +8,7 @@ cd into that new folder, activate your python 3.6 environment, and then do the f
 - [ ] Bump python version in qcodes/version.py
 - [ ] OPEN PR
 - [ ] Squash into one commit: release/version and merge
-- [ ] Create release on github + pastse changelog into release description
+- [ ] Create release on github + paste changelog into release description
 
 
 - [ ] build locally (make sure you have `wheel` installed): 
