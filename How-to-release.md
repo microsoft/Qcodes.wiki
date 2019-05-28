@@ -2,13 +2,13 @@ Start by making a clean checkout of the latest/current `master`. Avoid using you
 
 cd into that new folder, activate your qcodes python environment, and then do the following:
 
-- [ ] create branch `release/version`
-- [ ] Update changelogs in docs/changes/version.rst `git log <lastrelease>..HEAD` is useful to print all changes since last release add `--merges --first-parent` to than command to only show merge commits.
-- [ ] Update index in in docs/changes/index.rst
-- [ ] Bump python version in qcodes/version.py
-- [ ] OPEN PR
-- [ ] Squash into one commit: release/version and merge
-- [ ] Create release on github + paste changelog into release description
+- [ ] create branch `release/version`.
+- [ ] Update changelogs in docs/changes/version.rst `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
+- [ ] Update index in in docs/changes/index.rst.
+- [ ] Bump python version in qcodes/version.py.
+- [ ] OPEN PR.
+- [ ] Squash into one commit: release/version and merge.
+- [ ] Create release on github + paste changelog into release description.
 
 
 - [ ] build locally (make sure you have `wheel` installed): 
