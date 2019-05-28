@@ -27,7 +27,12 @@ and install the the package from the newly generated wheel/sdist into this envir
 ```
 pip install dist/qcodes-<version>-py3-none-any.whl
 ```
-Make sure to now navigate away from the qcodes source checkout and run qcodes.test() from a python shell verifying that the tests also pass in this way. 
+Install the additional requirements into the test environment; 
+```
+pip install -r requirements.txt
+pip install -r test_requirements.txt
+```
+Now navigate away from the qcodes source checkout and run `import qcodes; qcodes.test()` from a python shell verifying that the tests also pass in this way. 
 
 - [ ] upload to pypitest. Make sure that you have the right repository configured in your `~/.pypirc` file. The repository for `[pypitest]` should be set as `repository=https://test.pypi.org/legacy/`.
 
