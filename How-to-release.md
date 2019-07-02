@@ -6,7 +6,7 @@ cd into that new folder, activate your qcodes python environment, and then do th
 - [ ] Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/v0.3.0.rst`).
   - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
   - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and on paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>2019-05-27`` where the latter is the date of the merge of the pull-request of the previous release.
-- [ ] Update index in in docs/changes/index.rst to contain reference to the new `<version>.rst` file (for example, `v0.3.0.rst`)
+- [ ] Update index in in `docs/changes/index.rst` to contain reference to the new `<version>.rst` file (for example, `v0.3.0.rst`)
 - [ ] Bump python version in qcodes/version.py.
 - [ ] OPEN PR.
 - [ ] Squash into one commit: release/version and merge.
