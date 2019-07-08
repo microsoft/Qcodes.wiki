@@ -11,7 +11,7 @@ cd into that new folder, activate your qcodes python environment, and then do th
 - [ ] OPEN PR. review/fix/whatever
 - [ ] When the PR is done, Squash-merge it (into one commit)
 - [ ] Create release on github + paste changelog into release description. Specify the name of the tag, the tag should look like `v0.3.0`.
-  - Note that since `zenodo.org` is connected to our repo, tagging a release will create a new "record" on zenodo. We will later need to take the URL to that new zenodo record, and add it to our README.md in new PR, but see below about this.
+  - Note that since `zenodo.org` is connected to our repo, tagging a release will create a new "record" on zenodo. We will later need to take the URL to that new zenodo record, and add it to our `README.rst` in new PR, but see below about this.
 
 
 - [ ] build locally (make sure you have `wheel` installed): 
@@ -55,8 +55,8 @@ twine upload -r pypitest dist/*
   - If the above fails with `HTTPError: 403 Client Error: The user '<your username>' isn't allowed to upload to project 'qcodes'.`, then you need to be added as `Owner` of `qcodes` project on both `pypi.org` and `testpypi.org`. This can be done by one of the core developers.
 
 - [ ] check all is good in pypi (https://testpypi.python.org/pypi)
-- [ ] double check that the doi link (zenodo) in `README.md` file points to the release page. Note the URL to the new zenodo "record".
-- [ ] Update the zenodo doi link in `README.md` to the new one (see previous step) via a pull-request.
+- [ ] double check that the doi link (zenodo) in `README.rst` file points to the release page. Note the URL to the new zenodo "record".
+- [ ] Update the zenodo doi link in `README.md` to the new one (see previous step) via a pull-request. The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
 - [ ] finally release to pypi
 ```
 twine upload -r pypi dist/*
