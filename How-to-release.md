@@ -62,7 +62,7 @@ twine upload -r pypitest dist/*
 twine upload -r pypi dist/*
 ```
 
-- Finally put an announcement with links to the changelog in Slack and send a mail to `QCODES-NEWS@LISTS.RESEARCH.MICROSOFT.COM`
+- Finally put an announcement with links to the changelog in Slack and Teams and elsewhere.
 
 This assumes that you have a .pypirc file with config like this (NOTE: may not work on Windows. The keyring approach described above is probably better on Windows). You also need the right pypi permissions
 Ask someone if you dont
