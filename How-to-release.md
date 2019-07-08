@@ -41,15 +41,17 @@ Navigate back to the source folder for the qcodes release and do:
 ```
 twine upload -r pypitest dist/*
 ```
-if the above fails with a 403 authentication error, try first `pip install keyring` and then adding your user and username
-```
-keyring set https://test.pypi.org/legacy/ <user-name>
-```
-that will prompt you for your password. Then do
-```
-twine upload --repository-url https://test.pypi.org/legacy/
-```
-Use the `--skip-existing` flag if `twine upload` fails with `HTTPError: 400 Client Error: File already exists.`
+  - if the above fails with a 403 authentication error, try first `pip install keyring` and then adding your user and username
+    ```
+    keyring set https://test.pypi.org/legacy/ <user-name>
+    ```
+    that will prompt you for your password. Then do
+    ```
+    twine upload --repository-url https://test.pypi.org/legacy/
+    ```
+  - Use the `--skip-existing` flag if `twine upload` fails with `HTTPError: 400 Client Error: File already exists.`
+
+  - If the above fails with `HTTPError: 403 Client Error: The user '<your username>' isn't allowed to upload to project 'qcodes'.`, then you need to be added as `Owner` of `qcodes` project on both `pypi.org` and `testpypi.org`. This can be done by one of the core developers.
 
 - [ ] check all is good in pypi (https://testpypi.python.org/pypi)
 - [ ] double check that the doi points to the release page
