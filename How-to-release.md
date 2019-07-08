@@ -1,48 +1,53 @@
-Start by making a clean checkout of the latest/current `master`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
+Below each steps is marked with a "check-box icon" and bullet points within each step may mean sub-steps or just useful information, so read all the bullet points before executing a "check-box" step.
 
-cd into that new folder, activate your qcodes python environment, and then do the following:
+- [ ] Start by making a clean checkout of the latest/current `master`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
+
+- [ ] `cd` into that new folder, activate your qcodes python environment, and then do the following.
 
 - [ ] create branch `release/<version>`, for example, `release/v0.3.0`.
+
 - [ ] Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
   - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
   - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and on paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>2019-05-27`` where the latter is the date of the merge of the pull-request of the previous release.
+
 - [ ] Update index in in `docs/changes/index.rst` to contain reference to the new `<version>.rst` file (for example, `0.3.0.rst`)
-- [ ] Bump python version in qcodes/version.py.
-- [ ] OPEN PR. review/fix/whatever
-- [ ] When the PR is done, Squash-merge it (into one commit)
-- [ ] Create release on github + paste changelog into release description. Specify the name of the tag, the tag should look like `v0.3.0`.
+
+- [ ] Bump python version in `qcodes/version.py`.
+
+- [ ] OPEN a PR. review it, fix, etc
+
+- [ ] When the PR is done, __squash__-merge it (into one commit)
+
+- [ ] Create release on GitHub, paste changelog (from that `<version>.rst` file) into release description. Specify the name of the tag, the format of the tag name should be like `v0.3.0`.
   - Note that since `zenodo.org` is connected to our repo, tagging a release will create a new "record" on zenodo. We will later need to take the URL to that new zenodo record, and add it to our `README.rst` in new PR, but see below about this.
 
-
 - [ ] build locally (make sure you have `wheel` installed): 
+  ```
+  python setup.py sdist bdist_wheel
+  ```
 
-```
-python setup.py sdist bdist_wheel
-``` 
+- [ ] Now let's test the locally-built qcodes.
+  - Setup a fresh test environment, e.g. by
+    ```
+    conda create -n releasetest python=3.6
+    ```
+  - and install the the package from the newly generated wheel/sdist into this environment:
+    ```
+    pip install dist/qcodes-<version>-py3-none-any.whl
+    ```
+  - Install the additional requirements into the test environment; 
+    ```
+    pip install -r requirements.txt
+    pip install -r test_requirements.txt
+    ```
+  - Now navigate away from the qcodes source checkout and run `import qcodes; qcodes.test()` from a python shell (within the created test environment) verifying that the tests also pass in this way.
 
-
-- [ ] Setup a fresh test environment, e.g. by
-```
-conda create -n releasetest python=3.6
-```
-
-and install the the package from the newly generated wheel/sdist into this environment;
-```
-pip install dist/qcodes-<version>-py3-none-any.whl
-```
-Install the additional requirements into the test environment; 
-```
-pip install -r requirements.txt
-pip install -r test_requirements.txt
-```
-Now navigate away from the qcodes source checkout and run `import qcodes; qcodes.test()` from a python shell verifying that the tests also pass in this way. 
-
-- [ ] upload to pypitest. Make sure that you have the right repository configured in your `~/.pypirc` file. The repository for `[pypitest]` should be set as `repository=https://test.pypi.org/legacy/`.
-Navigate back to the source folder for the qcodes release and do:
-```
-twine upload -r pypitest dist/*
-```
-  - if the above fails with a 403 authentication error, try first `pip install keyring` and then adding your user and username
+- [ ] upload to `pypitest` (which is the same as `pypi` but used for testing registering of python packages):
+  - Navigate back to the source folder for the qcodes release and do:
+    ```
+    twine upload -r pypitest dist/*
+    ```
+  - if the above fails with a 403 authentication error, try first `pip install keyring` and then adding your user and username with:
     ```
     keyring set https://test.pypi.org/legacy/ <user-name>
     ```
@@ -50,35 +55,39 @@ twine upload -r pypitest dist/*
     ```
     twine upload --repository-url https://test.pypi.org/legacy/
     ```
+  - This assumes that you have a `~/.pypirc` file with config like below (NOTE: may not work on Windows. The keyring approach described above is probably better on Windows):
+    ```
+    [distutils]
+    index-servers =
+      pypi
+      pypitest
+    
+    [pypi]
+    username=your-pypi-username
+    password=your-pypi-password
+    
+    [pypitest]
+    repository=https://test.pypi.org/legacy/
+    username=your-pypitest-username
+    password=your-pypitest-password
+    ```
+  - Make sure that you have the right repository configured in your `~/.pypirc` file. The repository for `[pypitest]` should be set as `repository=https://test.pypi.org/legacy/`.
   - Use the `--skip-existing` flag if `twine upload` fails with `HTTPError: 400 Client Error: File already exists.`
-
   - If the above fails with `HTTPError: 403 Client Error: The user '<your username>' isn't allowed to upload to project 'qcodes'.`, then you need to be added as `Owner` of `qcodes` project on both `pypi.org` and `testpypi.org`. This can be done by one of the core developers.
+  - it can happen that `twine` doesn't get linked to your python environment when installed. So either fix it by manually adding it to the PATH in your environment or use full path to `twine` executable (it can be for example `~/.local/bin/twine`)
 
 - [ ] check all is good in pypi (https://testpypi.python.org/pypi)
+
 - [ ] double check that the doi link (zenodo) in `README.rst` file points to the release page. Note the URL to the new zenodo "record".
-- [ ] Update the zenodo doi link in `README.md` to the new one (see previous step) via a pull-request. The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
-- [ ] finally release to pypi
-```
-twine upload -r pypi dist/*
-```
 
-- Finally put an announcement with links to the changelog in Slack and Teams and elsewhere.
+- [ ] Update the zenodo doi link in `README.md` to the new one (see previous step) via a pull-request. 
+  - it's important that the main link is via `doi.org`, not `zenodo.org`.
+  - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
 
-This assumes that you have a .pypirc file with config like this (NOTE: may not work on Windows. The keyring approach described above is probably better on Windows). You also need the right pypi permissions
-Ask someone if you dont
+- [ ] finally release to `pypi`:
+  ```
+  twine upload -r pypi dist/*
+  ```
+  - preferably, the actual release to pypi will include the `README.rst` with the updated DOI link, so one will need to re-do the build and local test steps that were done before publishing to `pypitest`.
 
-```
-[distutils]
-index-servers =
-  pypi
-  pypitest
-
-[pypi]
-username=myusername
-password=mypassword
-
-[pypitest]
-repository=https://test.pypi.org/legacy/
-username=myusername
-password=mypassword
-```
+- [ ] Finally put an announcement with links to the changelog in Slack, Teams, and elsewhere.
