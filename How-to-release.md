@@ -4,7 +4,10 @@ Below each steps is marked with a "check-box icon" and bullet points within each
 
 - [ ] `cd` into that new folder, activate your qcodes python environment, and then do the following.
 
-- [ ] create branch `release/<version>`, for example, `release/v0.3.0`.
+- [ ] If you are doing a new major or minor release create branch for the `release/<version>`, for example, `release/v0.3.x`. See https://semver.org/ for definition of release types.
+
+- [ ] If you are doing a new patch release checkout the branch matching that major minor version and back port the fixes
+      that you want to add to the patch. 
 
 - [ ] Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
   - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
