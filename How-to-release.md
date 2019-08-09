@@ -15,8 +15,6 @@ Below each steps is marked with a "check-box icon" and bullet points within each
 
 - [ ] Update index in in `docs/changes/index.rst` to contain reference to the new `<version>.rst` file (for example, `0.3.0.rst`)
 
-- [ ] Bump python version in `qcodes/version.py`.
-
 - [ ] OPEN a PR. review it, fix, etc
 
 - [ ] When the PR is done, __squash__-merge it (into one commit)
