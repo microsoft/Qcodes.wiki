@@ -30,7 +30,7 @@ Below each step is marked with a "check-box icon" and bullet points within each 
 - [ ] Now let's test the locally-built qcodes.
   - Setup a fresh test environment, e.g. by
     ```
-    conda create -n releasetest python=3.6
+    conda create -n releasetest python=3.7
     ```
   - and install the the package from the newly generated wheel/sdist into this environment:
     ```
