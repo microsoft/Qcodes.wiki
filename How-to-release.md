@@ -1,17 +1,17 @@
-Below each steps is marked with a "check-box icon" and bullet points within each step may mean sub-steps or just useful information, so read all the bullet points before executing a "check-box" step.
+Below each step is marked with a "check-box icon" and bullet points within each step may mean sub-steps or just useful information, so make sure to read all the bullet points before executing a "check-box" step.
 
 - [ ] Start by making a clean checkout of the latest/current `master`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
 
 - [ ] `cd` into that new folder, activate your qcodes python environment, and then do the following.
 
-- [ ] If you are doing a new major or minor release create branch for the `release/<version>`, for example, `release/v0.3.x` (the x is new! on the main qcodes repo not your fork). See https://semver.org/ for definition of release types.
+- [ ] If you are doing a new major or minor release create branch for the `release/<version>`, for example, `release/v0.3.x` (the x is new!) on the main qcodes repo; not on your fork. See https://semver.org/ for definition of release types.
 
 - [ ] If you are doing a new patch release checkout the branch matching that major minor version and back port the fixes
       that you want to add to the patch. 
 
 - [ ] Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
   - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
-  - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and on paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>2019-05-27`` where the latter is the date of the merge of the pull-request of the previous release.
+  - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where `YYYY-MM-DD` should be replaced by the date of the merge of the pull-request of the previous release.
 
 - [ ] Update index in in `docs/changes/index.rst` to contain reference to the new `<version>.rst` file (for example, `0.3.0.rst`)
 
