@@ -22,6 +22,8 @@ Below each step is marked with a "check-box icon" and bullet points within each 
 - [ ] Create release on GitHub, paste changelog (from that `<version>.rst` file) into release description. Specify the name of the tag, the format of the tag name should be like `v0.3.0`.
   - Note that since `zenodo.org` is connected to our repo, tagging a release will create a new "record" on zenodo. We will later need to take the URL to that new zenodo record, and add it to our `README.rst` in new PR, but see below about this.
 
+- [ ] Checkout to `master` locally and `pull` the tagged `master` branch from github
+
 - [ ] build locally (make sure you have `wheel` installed): 
   ```
   python setup.py sdist bdist_wheel
