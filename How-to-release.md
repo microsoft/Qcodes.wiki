@@ -4,7 +4,7 @@ Below each step is marked with a "check-box icon" and bullet points within each 
 
 - [ ] `cd` into that new folder, activate your qcodes python environment, and then do the following.
 
-- [ ] If you are doing a new major or minor release create branch for the `release/<version>`, for example, `release/v0.3.x` (the x is new!) on the main qcodes repo; not on your fork. See https://semver.org/ for definition of release types.
+- [ ] If you are doing a new major or minor release create branch for the `release/<version>`, for example, `release/v0.3.x` (note the `x`) on the main qcodes repo; not on your fork. See https://semver.org/ for definition of release types.
 
 - [ ] If you are doing a new patch release checkout the branch matching that major minor version and back port the fixes
       that you want to add to the patch. 
