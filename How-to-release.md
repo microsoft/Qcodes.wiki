@@ -93,3 +93,13 @@ Below each step is marked with a "check-box icon" and bullet points within each 
   - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
 
 - [ ] Finally put an announcement with links to the changelog in Slack, Teams, and elsewhere.
+
+
+### Note for setting up automated release pipeline with Azure Pipelines
+
+> This is from the experience with `qcodes_contrib_drivers`
+
+We had the following issues when setting up the service connection to pypi:
+* The api url suggested in the tooltip was wrong it should not be `https://upload.pypi.org/legacy` but `https://upload.pypi.org/legacy/` (with slash at the end)
+* repository should not contain hyphens or underscores. Its just a name for the section in the pypi config file
+* While both pypi and azure service connections supports tokens, Azure service connections does not support tokens for use with pypi. It goes without saying that this is not documented :(
