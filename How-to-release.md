@@ -1,3 +1,11 @@
+# CRITICAL!!!
+# THIS WIKI NEEDS REWORK!!!
+# DON'T USE IT FOR RELEASING QCODES JUST YET
+## because there is work ongoing to make an
+## azure pipeline that does testing and releasing
+## and once that is done, this wiki will be updated
+## accordingly
+
 Below each step is marked with a "check-box icon" and bullet points within each step may mean sub-steps or just useful information, so make sure to read all the bullet points before executing a "check-box" step.
 
 - [ ] Start by making a clean checkout of the latest/current `master`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
