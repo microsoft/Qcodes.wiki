@@ -39,7 +39,7 @@ Below each step is marked with a "check-box icon" and bullet points within each 
     ```
   - Install the additional requirements into the test environment; 
     ```
-    pip install -r test_requirements.txt
+    pip install -r requirements.txt -r test_requirements.txt
     ```
   - Now navigate away from the qcodes source checkout and run `import qcodes; qcodes.test()` from a python shell (within the created test environment) verifying that the tests also pass in this way.
 
