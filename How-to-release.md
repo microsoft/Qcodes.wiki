@@ -1,3 +1,26 @@
+# How to do a release
+
+Ok, this is a first attempt of a write up of the release process with our new triggering of the pipeline, which made releasing a lot easier.
+
+
+First of all, write the change log in `qcodes/docs/changes/` and link it up in `qcodes/docs/changes/index.rst` 
+
+Then, create a separate branch called `release/v<major version number>.<Minor Version Number>.x` like `release/v0.8.x` where `x` is litterally `x`.
+This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master.
+Then
+- Add a release on github: Code->Releases->New Draft, copy changelog.
+- save as draft
+- wait for CI to pass
+- publish
+
+## Releasing a backport
+To add bugfixes to the latest released version, we create a new release with a name of e.g. `v0.8.1`. 
+- Create a new change log e.g. `0.8.1` and add it to the index
+- We reuse the `release/v0.8.x` branch and cherry pick the merge commits (`git cherry-pick -m 1 <hash>`) of the bugfix PRs and the changelog PR
+- The remaining steps are just as above## 
+
+
+
 # CRITICAL!!!
 # THIS WIKI NEEDS REWORK!!!
 # DON'T USE IT FOR RELEASING QCODES JUST YET
