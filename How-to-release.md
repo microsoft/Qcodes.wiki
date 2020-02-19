@@ -1,33 +1,37 @@
 # How to do a release
 
-Ok, this is a first attempt of a write up of the release process with our new triggering of the pipeline, which made releasing a lot easier.
+Ok, the release process **with our new triggering of the pipeline** made releasing a lot easier. Below this section you can still find the manual way of releasing.
+
+- [ ] write the change log for the new release (submit via pull-request), in more detail:
+  - Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
+    - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
+    - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where `YYYY-MM-DD` should be replaced by the date of the merge of the pull-request of the previous release.
+  - Update index in in `docs/changes/index.rst` to contain reference to the new `<version>.rst` file (for example, `0.3.0.rst`)
+  - OPEN a PR against `master`. Review it, fix, etc
+  - When the PR is done, __squash__-merge it (into one commit)
+
+- [ ] create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master.
+- [ ] Make a release on GitHub:
+  - got to Code->Releases->New Draft, copy changelog into the description, give the release a title that is consistent with previous releases, use `v<version>` as a tag (notice the `v`; for example, `v0.8.0`).
+  - Save as **draft**
+  - Wait for CI in Azure Pipelines to pass
+  - Click publish to publish the release
+- [ ] update the zenodo DOI link in the `README.rst` file:
+  - For that update the zenodo doi link in `README.rst` to the new one (see previous step) via a pull-request.
+  - it's important that the main link is via `doi.org`, not `zenodo.org`.
+  - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
+- [ ] Finally put an announcement with links to the changelog in Slack, Teams, and elsewhere.
+
+# Releasing a backport (aka patch version)
+
+To add bugfixes to the latest released version, we create a new release with a name of e.g. `v0.8.1` - we increment the last `patch` number of the release string (as per semantic versioning approach).
+
+- [ ] Create a new change log e.g. `0.8.1` and add it to the index - same as for the normal release
+- [ ] We reuse the `release/v0.8.x` branch and cherry pick the merge commits (`git cherry-pick -m 1 <hash>`) of the bugfix PRs and the changelog PR onto that branch
+- [ ] The remaining steps for releasing via github are just as above
 
 
-First of all, write the change log in `qcodes/docs/changes/` and link it up in `qcodes/docs/changes/index.rst` 
-
-Then, create a separate branch called `release/v<major version number>.<Minor Version Number>.x` like `release/v0.8.x` where `x` is litterally `x`.
-This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master.
-Then
-- Add a release on github: Code->Releases->New Draft, copy changelog.
-- save as draft
-- wait for CI to pass
-- publish
-
-## Releasing a backport
-To add bugfixes to the latest released version, we create a new release with a name of e.g. `v0.8.1`. 
-- Create a new change log e.g. `0.8.1` and add it to the index
-- We reuse the `release/v0.8.x` branch and cherry pick the merge commits (`git cherry-pick -m 1 <hash>`) of the bugfix PRs and the changelog PR
-- The remaining steps are just as above## 
-
-
-
-# CRITICAL!!!
-# THIS WIKI NEEDS REWORK!!!
-# DON'T USE IT FOR RELEASING QCODES JUST YET
-## because there is work ongoing to make an
-## azure pipeline that does testing and releasing
-## and once that is done, this wiki will be updated
-## accordingly
+# Manual release steps
 
 Below each step is marked with a "check-box icon" and bullet points within each step may mean sub-steps or just useful information, so make sure to read all the bullet points before executing a "check-box" step.
 
