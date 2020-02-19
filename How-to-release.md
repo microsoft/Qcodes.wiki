@@ -10,9 +10,9 @@ Ok, the release process **with our new triggering of the pipeline** made releasi
   - OPEN a PR against `master`. Review it, fix, etc
   - When the PR is done, __squash__-merge it (into one commit)
 
-- [ ] create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master.
+- [ ] create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master. Note that creating this branch allows us to keep merging features to master without worry that those will break this release that we are trying to make, and it also allows us to easily make hotfix releases (read below)
 - [ ] Make a release on GitHub:
-  - got to Code->Releases->New Draft, copy changelog into the description, give the release a title that is consistent with previous releases, use `v<version>` as a tag (notice the `v`; for example, `v0.8.0`).
+  - from the `release/v.n.x` branch created above (!), go to Code->Releases->New Draft, copy changelog into the description, give the release a title that is consistent with previous releases, use `v<version>` as a tag (notice the `v`; for example, `v0.8.0`).
   - Save as **draft**
   - Wait for CI in Azure Pipelines to pass
   - Click publish to publish the release
