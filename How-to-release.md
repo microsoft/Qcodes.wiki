@@ -1,7 +1,14 @@
 # How to do a release
 
+## First, do a prerelease! (WIP)
+
+Roughly a week's time before the actual planned release date, you should do a prerelease. It amounts to almost the same as doing a release. The difference is that in step 3, you use a prerelease tag (a "release candidate" tag, see [PEP 440](https://www.python.org/dev/peps/pep-0440/#pre-releases))
+
+## The release process
+
 Ok, the release process **with our new triggering of the pipeline** made releasing a lot easier. Below this section you can still find the manual way of releasing.
 
+### 1. Write the changelog
 - [ ] write the change log for the new release (submit via pull-request), in more detail:
   - Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
     - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
@@ -10,12 +17,17 @@ Ok, the release process **with our new triggering of the pipeline** made releasi
   - OPEN a PR against `master`. Review it, fix, etc
   - When the PR is done, __squash__-merge it (into one commit)
 
+### 2. Make a release branch
 - [ ] create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master. Note that creating this branch allows us to keep merging features to master without worry that those will break this release that we are trying to make, and it also allows us to easily make hotfix releases (read below)
+
+### 3. Github release the package
 - [ ] Make a release on GitHub:
   - from the `release/v.n.x` branch created above (!), go to Code->Releases->New Draft, copy changelog into the description, give the release a title that is consistent with previous releases, use `v<version>` as a tag (notice the `v`; for example, `v0.8.0`).
   - Save as **draft**
   - Wait for CI in Azure Pipelines to pass
   - Click publish to publish the release
+
+### 4. Update zenodo DOI
 - [ ] update the zenodo DOI link in the `README.rst` file:
   - For that update the zenodo doi link in `README.rst` to the new one (see previous step) via a pull-request.
   - it's important that the main link is via `doi.org`, not `zenodo.org`.
