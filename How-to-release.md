@@ -1,6 +1,6 @@
 # How to do a release
 
-## First, do a prerelease! (WIP)
+## First, do a prerelease!
 
 Roughly a week's time before the actual planned release date, you should do a prerelease. It amounts to almost the same as doing a release. You write a changelog as described in step 1., and check out the release branch exactly as described in step 2. The difference is that in step 3, you use a prerelease tag (a "release candidate" tag, see [PEP 440](https://www.python.org/dev/peps/pep-0440/#pre-releases)), which for release `v0.N.0` would be `v0.N.0rc1`.
 
@@ -9,7 +9,9 @@ Roughly a week's time before the actual planned release date, you should do a pr
 Ok, the release process **with our new triggering of the pipeline** made releasing a lot easier. Below this section you can still find the manual way of releasing.
 
 ### 1. Write the changelog
-- [ ] write the change log for the new release (submit via pull-request), in more detail:
+
+Write the change log for the new release (submit via pull-request). In more detail:
+
   - Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
     - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
     - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where `YYYY-MM-DD` should be replaced by the date of the merge of the pull-request of the previous release.
@@ -18,17 +20,21 @@ Ok, the release process **with our new triggering of the pipeline** made releasi
   - When the PR is done, __squash__-merge it (into one commit)
 
 ### 2. Make a release branch
-- [ ] create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the qcodes version to be released. In most cases this is simply identical to master. Note that creating this branch allows us to keep merging features to master without worry that those will break this release that we are trying to make, and it also allows us to easily make hotfix releases (read below)
+
+Create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the QCoDeS version to be released. In most cases this is simply identical to master. Note that creating this branch allows us to keep merging features to master without worry that those will break this release that we are trying to make, and it also allows us to easily make hotfix releases (read below)
 
 ### 3. Github release the package
-- [ ] Make a release on GitHub:
+
+Make a release on GitHub:
+
   - from the `release/v.n.x` branch created above (!), go to Code->Releases->New Draft, copy changelog into the description, give the release a title that is consistent with previous releases, use `v<version>` as a tag (notice the `v`; for example, `v0.8.0`).
   - Save as **draft**
   - Wait for CI in Azure Pipelines to pass
   - Click publish to publish the release
 
 ### 4. Update zenodo DOI
-- [ ] update the zenodo DOI link in the `README.rst` file:
+
+Update the zenodo DOI link in the `README.rst` file:
   - For that update the zenodo doi link in `README.rst` to the new one (see previous step) via a pull-request.
   - it's important that the main link is via `doi.org`, not `zenodo.org`.
   - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
