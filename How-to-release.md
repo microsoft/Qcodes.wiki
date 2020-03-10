@@ -2,7 +2,7 @@
 
 ## First, do a prerelease! (WIP)
 
-Roughly a week's time before the actual planned release date, you should do a prerelease. It amounts to almost the same as doing a release. The difference is that in step 3, you use a prerelease tag (a "release candidate" tag, see [PEP 440](https://www.python.org/dev/peps/pep-0440/#pre-releases))
+Roughly a week's time before the actual planned release date, you should do a prerelease. It amounts to almost the same as doing a release. You write a changelog as described in step 1., and check out the release branch exactly as described in step 2. The difference is that in step 3, you use a prerelease tag (a "release candidate" tag, see [PEP 440](https://www.python.org/dev/peps/pep-0440/#pre-releases)), which for release `v0.N.0` would be `v0.N.0rc1`.
 
 ## The release process
 
