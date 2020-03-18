@@ -30,7 +30,7 @@ Make a release on GitHub:
 
   - from the `release/v.n.x` branch created above (!), go to Code->Releases->New Draft, copy changelog into the description, give the release a title that is consistent with previous releases, use `v<version>` as a tag (notice the `v`; for example, `v0.8.0`).
   - Save as **draft**
-  - Wait for CI in Azure Pipelines to pass. The pipelines can be found [here](https://dev.azure.com/ms-quantum-public/Microsoft%20Quantum%20(public)/_build?definitionId=8&_a=summary)
+  - Make sure that CI passes on the release branch. Re-run the pipeline if you're in doubt. The pipelines can be found [here](https://dev.azure.com/ms-quantum-public/Microsoft%20Quantum%20(public)/_build?definitionId=8&_a=summary)
   - Click publish to publish the release
 
 ### 4. Update zenodo DOI
