@@ -15,8 +15,6 @@ Write the change log for the new release (submit via pull-request). In more deta
   - Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
     - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
     - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where `YYYY-MM-DD` should be replaced by the date of the merge of the pull-request of the previous release.
-  - Add an empty (template) changelog for the next release. If your release is `v0.14.0`, then also add `0.15.0.rst` to `docs/changes`. 
- - Update index in in `docs/changes/index.rst` to contain reference to the newly created `.rst` file(s).
   - OPEN a PR against `master`. Review it, fix, etc
   - When the PR is done, __squash__-merge it (into one commit)
 
