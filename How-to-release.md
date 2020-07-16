@@ -13,7 +13,7 @@ Ok, the release process **with our new triggering of the pipeline** made releasi
 Write the change log for the new release (submit via pull-request). In more detail:
 
   - Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
-    - The command `git log <lastrelease>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits.
+    - The command `git log <last release>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits. `--reverse` is helpful too. That is: `git log <last release>..HEAD --merges --first-parent --reverse`
     - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where `YYYY-MM-DD` should be replaced by the date of the merge of the pull-request of the previous release.
   - OPEN a PR against `master`. Review it, fix, etc
   - When the PR is done, __squash__-merge it (into one commit)
