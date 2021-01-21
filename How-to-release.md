@@ -39,7 +39,13 @@ Update the zenodo DOI link in the `README.rst` file:
   - it's important that the main link is via `doi.org`, not `zenodo.org`.
   - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
 
-### 5. Finally put an announcement with links to the changelog in Slack, Teams, and elsewhere.
+### 5. Update conda-forge package
+
+QCoDeS is released via conda-forge using a recipe defined in the [qcodes-feedstock repository ](https://github.com/conda-forge/qcodes-feedstock).
+Upon each new release of QCoDeS a bot should open a pull request against qcodes-feedstock to build the next release. Ensure that pull-request is merged following the instructions within the pull request. If you are currently not a maintainer of the qcodes-feedstock you can add your self to the list of maintainers within the ```recipe/meta.yaml``` file and submit a new pull request to be added to the list of maintainers.
+
+
+### 6. Finally put an announcement with links to the changelog in Slack, Teams, and elsewhere.
 
 # Releasing a backport (aka patch version)
 
