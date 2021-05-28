@@ -33,6 +33,7 @@ Make a release on GitHub:
   - Click publish to publish the release
 
 ### 4. Update zenodo DOI
+NEW: using the zenodo link that points automatically to the latest qcodes version on zenodo. Check if badge works as expected and skip this step :-).
 
 Update the zenodo DOI link in the `README.rst` file:
   - For that update the zenodo doi link in `README.rst` to the new one (see previous step) via a pull-request.
