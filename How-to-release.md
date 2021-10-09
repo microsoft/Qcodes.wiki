@@ -8,16 +8,22 @@ Roughly a week's time before the actual planned release date, you should do a pr
 
 Ok, the release process **with our new triggering of the pipeline** made releasing a lot easier. Below this section you can still find the manual way of releasing.
 
-### 1. Write the changelog
+### 1. Generate the changelog
 
-Write the change log for the new release (submit via pull-request). In more detail:
+We are generating the changelog using Towncrier from the newsfragment submitted with each pull request.
 
-  - Update changelogs in `docs/changes/<version>.rst` (for example, `docs/changes/0.3.0.rst`).
-    - The command `git log <last release>..HEAD` is useful to print all changes since last release. You can add `--merges --first-parent` to the `git log` command to only show merge commits. `--reverse` is helpful too. 
-That is: `git log <last release>..HEAD --merges --first-parent --reverse`
-    - Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where `YYYY-MM-DD` should be replaced by the date of the merge of the pull-request of the previous release.
-  - OPEN a PR against `master`. Review it, fix, etc
-  - When the PR is done, __squash__-merge it (into one commit)
+To generate the changelog for a new release do:
+
+* pip install towncrier
+* create a new git branch for the changelog.
+* towncrier build --version whateverthenewversionis
+* modify `docs\changes\index.rst` to include the new changelog.
+* Build the docs locally and make sure that everything looks good.
+* OPEN a PR against master. Review it, fix, etc.
+
+You may want to check that all important pull requests are included in the changelog. 
+The command ``git log <last release>..HEAD`` is useful to print all changes since last release. You can add --merges --first-parent to the git log command to only show merge commits. --reverse is helpful too. That is: ``git log <last release>..HEAD --merges --first-parent --reverse``
+Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where ``YYYY-MM-DD`` should be replaced by the date of the merge of the pull-request of the previous release.
 
 ### 2. Make a release branch
 
