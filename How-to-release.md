@@ -14,6 +14,9 @@ We are generating the changelog using Towncrier from the newsfragment submitted 
 
 To generate the changelog for a new release do:
 
+* Ensure that the [preview changelog](https://qcodes.github.io/Qcodes/changes/unreleased.html) looks correct. 
+    1. It should contain all important changes
+    2. Render correctly without warnings
 * pip install towncrier
 * create a new git branch for the changelog.
 * towncrier build --version whateverthenewversionis
