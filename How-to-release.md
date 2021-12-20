@@ -27,7 +27,7 @@ To generate the changelog for a new release do:
 
 You may want to check that all important pull requests are included in the changelog. 
 The command ``git log <last release>..HEAD`` is useful to print all changes since last release. You can add --merges --first-parent to the git log command to only show merge commits. --reverse is helpful too. That is: ``git log <last release>..HEAD --merges --first-parent --reverse``
-Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD`` where ``YYYY-MM-DD`` should be replaced by the date of the merge of the pull-request of the previous release.
+Another approach is to get a list of merged pull-request since the last release: find the merged pull-request of the previous release, note the date when that happened, and then paste the following into the "Filter" field in the "Pull requests" tab on GitHub: ``is:pr is:closed merged:>YYYY-MM-DD  -label:dependencies`` where ``YYYY-MM-DD`` should be replaced by the date of the merge of the pull-request of the previous release, and where the ``-label`` part excludes PRs with the given label.
 
 ### 2. Make a release branch
 
