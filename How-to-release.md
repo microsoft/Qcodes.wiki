@@ -42,7 +42,7 @@ Make a release on GitHub:
   - Make sure that CI passes on the release branch. Re-run the pipeline if you're in doubt. The pipelines can be found [here](https://github.com/QCoDeS/Qcodes/actions)
   - Click publish to publish the release
 
-### 4. Update zenodo DOI
+### 4. Check zenodo DOI
 
 We are using the zenodo link that points automatically to the latest qcodes version on zenodo. Check if badge works as expected and skip this step :-).
 
