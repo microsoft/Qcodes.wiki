@@ -43,9 +43,10 @@ Make a release on GitHub:
   - Click publish to publish the release
 
 ### 4. Update zenodo DOI
-NEW: using the zenodo link that points automatically to the latest qcodes version on zenodo. Check if badge works as expected and skip this step :-).
 
-Update the zenodo DOI link in the `README.rst` file:
+We are using the zenodo link that points automatically to the latest qcodes version on zenodo. Check if badge works as expected and skip this step :-).
+
+Just in case, here are the steps to manually update the zenodo DOI link in the `README.rst` file:
   - For that update the zenodo doi link in `README.rst` to the new one (see previous step) via a pull-request.
   - it's important that the main link is via `doi.org`, not `zenodo.org`.
   - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
