@@ -11,6 +11,7 @@ Ok, the release process **with our new triggering of the pipeline** made releasi
 ### 1. Generate the changelog
 
 We are generating the changelog using Towncrier from the newsfragment submitted with each pull request.
+Note that due to a logic bug in the config of Towncrier before 22.8.0 you must use at least Towncrier 22.8.0
 
 To generate the changelog for a new release do:
 
