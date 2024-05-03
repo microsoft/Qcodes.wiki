@@ -15,7 +15,7 @@ Note that due to a logic bug in the config of Towncrier before 22.8.0 you must u
 
 To generate the changelog for a new release do:
 
-* Ensure that the [preview changelog](https://qcodes.github.io/Qcodes/changes/unreleased.html) looks correct. 
+* Ensure that the [preview changelog](https://microsoft.github.io/Qcodes/changes/unreleased.html) looks correct. 
     1. It should contain all important changes
     2. Render correctly without warnings
     3. All the news fragments are included. If one is missing it likely has a incorrect name. Such as `prnumber.Underthehood` rather than `prnumber.underthehood`
