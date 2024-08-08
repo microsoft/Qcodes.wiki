@@ -24,7 +24,7 @@ To generate the changelog for a new release do:
 * towncrier build --version whateverthenewversionis
 * modify `docs\changes\index.rst` to include the new changelog.
 * Build the docs locally and make sure that everything looks good.
-* OPEN a PR against master. Review it, fix, etc.
+* OPEN a PR against main. Review it, fix, etc.
 
 You may want to check that all important pull requests are included in the changelog. 
 The command ``git log <last release>..HEAD`` is useful to print all changes since last release. You can add --merges --first-parent to the git log command to only show merge commits. --reverse is helpful too. That is: ``git log <last release>..HEAD --merges --first-parent --reverse``
@@ -32,7 +32,7 @@ Another approach is to get a list of merged pull-request since the last release:
 
 ### 2. Make a release branch
 
-Create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the QCoDeS version to be released. In most cases this is simply identical to master. Note that creating this branch allows us to keep merging features to master without worry that those will break this release that we are trying to make, and it also allows us to easily make hotfix releases (read below)
+Create a separate branch called `release/v<MAJOR version number>.<MINOR version number>.x` like `release/v0.8.x` where `x` is literally `x`. This branch has to reflect of the QCoDeS version to be released. In most cases this is simply identical to main. Note that creating this branch allows us to keep merging features to main without worry that those will break this release that we are trying to make, and it also allows us to easily make hotfix releases (read below)
 
 ### 3. Github release the package
 
@@ -73,7 +73,7 @@ To add bugfixes to the latest released version, we create a new release with a n
 
 Below each step is marked with a "check-box icon" and bullet points within each step may mean sub-steps or just useful information, so make sure to read all the bullet points before executing a "check-box" step.
 
-- [ ] Start by making a clean checkout of the latest/current `master`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
+- [ ] Start by making a clean checkout of the latest/current `main`. Avoid using your local development folder, as this is probably full of unchecked-in files and random junk.
 
 - [ ] `cd` into that new folder, activate your qcodes python environment, and then do the following.
 
@@ -87,14 +87,14 @@ Below each step is marked with a "check-box icon" and bullet points within each 
 
 - [ ] Update index in in `docs/changes/index.rst` to contain reference to the new `<version>.rst` file (for example, `0.3.0.rst`)
 
-- [ ] OPEN a PR against `master`. Review it, fix, etc
+- [ ] OPEN a PR against `main`. Review it, fix, etc
 
 - [ ] When the PR is done, __squash__-merge it (into one commit)
 
 - [ ] Create release on GitHub, paste changelog (from that `<version>.rst` file) into release description. Specify the name of the tag, the format of the tag name should be like `v0.3.0`.
   - Note that since `zenodo.org` is connected to our repo, tagging a release will create a new "record" on zenodo. We will later need to take the URL to that new zenodo record, and add it to our `README.rst` in new PR, but see below about this.
 
-- [ ] Checkout to `master` locally and `pull` the tagged `master` branch from github
+- [ ] Checkout to `main` locally and `pull` the tagged `main` branch from github
 
 - [ ] build locally (make sure you have `wheel` installed): 
   ```
@@ -159,7 +159,7 @@ Below each step is marked with a "check-box icon" and bullet points within each 
   twine upload -r pypi dist/*
   ```
 
-- [ ] Make a PR to master with the updated zenodo doi.
+- [ ] Make a PR to main with the updated zenodo doi.
  For that update the zenodo doi link in `README.md` to the new one (see previous step) via a pull-request. 
   - it's important that the main link is via `doi.org`, not `zenodo.org`.
   - The easiest way is to go to the webpage of the new "record" on zenodo ([for example this](https://zenodo.org/record/3266247)), look at the right side of the webpage for a banner image saying `DOI | <some URL>`, and then click on it - a window will pop up with ways to reference the zenodo "record" page, and from there just take the links from the `reStructedText` section and paste them to appropriate place in the `README.rst`
