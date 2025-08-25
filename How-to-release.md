@@ -62,6 +62,10 @@ Upon each new release of QCoDeS a bot should open a pull request against qcodes-
 
 ### 6. Finally put an announcement with links to the changelog in Github Discussions, Teams, and elsewhere. If the release has landed on PyPi but not conda-forge (due to the extra steps to land there) please make sure to post; The new version is available on pypi and will be available on conda-forge in a few hours.
 
+### 7. Upgrade fallback version 
+
+Upgrade the `versioningit` fallback version specified in `pyproject.toml` as `[tool.versioningit]` `default-version` See this [PR](https://github.com/microsoft/Qcodes/pull/7426)
+
 # Releasing a backport (aka patch version)
 
 To add bugfixes to the latest released version, we create a new release with a name of e.g. `v0.8.1` - we increment the last `patch` number of the release string (as per semantic versioning approach).
