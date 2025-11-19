@@ -5,4 +5,5 @@ Topics to cover include
 * Backend format: Database, hdf5, netcdf, zaar?
 * Metadata 
 * Gridded data vs dynamic data
-* 
+* Supported data types 
+*
