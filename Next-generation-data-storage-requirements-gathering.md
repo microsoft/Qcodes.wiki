@@ -3,20 +3,22 @@ This page is meant to collect notes that will eventually turn into a spec for ne
 Below is Sanders dump of ideas.
 
 Arguments to start design of new data store:
-* Current QCoDeS database storage is slow and not optimized for storing large (multi-dimensional) arrays.
+* Current QCoDeS database storage is slow due to the fact that it writes to an sqlite DB file and exports data after the end of the measurement to a desired target format.
+* Current QCoDeS database storage is not optimized for storing large (multi-dimensional) arrays.
 * Current QuTech core-tools database can only handle data stored as an n-dimensional array.
-  It is also poorly designed and not space efficient.
+* Make data storing in QCoDeS more disk-space efficient by avoiding storing raw data to sqlite DB file (we are not aware of any users who desire to store raw data inside the sqlite DB file; and it is a legacy design decision with questionable justification).
 
 Opportunities when designing a new data store:
-* Enhance metadata and semantics for searching, presentation and interpretation of data
+* Enhance metadata and semantics for searching, presentation and interpretation of data, for example, extra metadata about the parameters of the measurement (e.g. this variable is a qubit state)
   - easy processing of similar data in store.
-* Include proper data synchronization mechanisms to remote storage
+  - standardized mechanism to add semantics (and users can define those as per their needs)
+* Include way for data synchronization mechanisms to remote storage outside qcodes to know if dataset has been updated/modified
   - especially the administration of synchronization is needed to know whether data has been synchronized and
     whether there have been changes since last sync. Some fingerprint or hashcode could be used, or some logging
     mechanism.
   - Synchronization could be "partitioned" to only update a part, e.g. metadata.
 
-Future proof; ready for evolution:
+Future proof, ready for evolution:
 * It should be possible to add features without breaking compatibility.
   - "Old" tools should still be able to read newer files, although they cannot use the new features.
   - New tools should be able to read older files.
@@ -24,36 +26,44 @@ Future proof; ready for evolution:
 * The data storage could already support/implement features that are not yet available when using QCoDeS Parameter.
 * Data presentation and processing software could check for supported / unsupported features.
 
-Requirements:
-* Data format should be based on a well-known standard and readable with some known public tools.
+## Requirements
+
+General:
+* Data format should be based on a well-known standard and readable with some known public tools (all data can be read without qcodes, but qcodes will have likely the best ways of reading it and making sense of it).
 * Writing data should be efficient without significant delays in the measurement.
+  - efficient way of transfering data from the measurement to disk e.g. avoid unnecessary data copying in memory
+  - avoid writing redundant data/coordinates/etc
+  - prefer writing data in chunks appending to already written data, as opposed to rewriting all data to disk from its beginning when a new chunk arrives
 * Reading data should also be efficient. 
   - Opening a dataset with 1e8 values (10 variables, dim: 100x100x1000 points, ~1 GB) should take less than several seconds.
-* Reliable storage, also when measurement process is killed.
-* Storage should support multiple data acquisition processes
-* Storage format should allow efficient storage of n-dimensional arrays written in sequential order.
-* Storage format should allow storage of "flat" data from a random sampled n-dimensional space.
-* Storage format should have some flexibility in combining efficient sequential data and random sampling.
-* Multiple data types should be properly supported, like float, complex, int64, int32, int8, bool
-* Secondary axis should be supported.
+* Reliable storage: none or minimized data loss when measurement process is killed.
+  - e.g. acceptable that the current chunk is missing, but the already-written dataset must still be valid (NOT corrupted).
+* It should be possible to load one variable without loading the whole dataset into memory first.
 
-Metadata:
+Raw data requirements:
+* Storage should support multiple data shapes and ordering:
+  - Storage format should allow efficient storage of n-dimensional arrays (gridded data) written in sequential order.
+  - Storage format should allow storage of "flat" data from a random sampled n-dimensional space.
+  - Storage format should have some flexibility in combining efficient sequential data and random sampling.
+  - Keeping open to support non-orthogoal grids or non-standard grids (e.g. a grid that starts large and then in particular region gets more precise).
+* Multiple data types should be properly supported, like float, complex, int, bool and common sizes of those; and strings (also categorical)
+* Secondary axis for the same coordinate should be supported.
+
+Metadata requirements:
+* Semantics and formats of metadata are well-documented such that it is easy to implement export/transformation into a different storage format if users so desire
 * Structure of "flat" data should be specified (see Quantify). Is it a Grid, etc.?
   - every "axis"/setpoint could have a specification. There are many possibilities: TODO collect example for labs.
 * Integer data can be labelled as bitset. (qubit register)
 * Integer data can be labelled as enum with specification of enum mapping. Thus also store strings.
-* Dimensions without coordinates can have attributes (name, label, unit) and a range specification.
+* All coordinates have attributes (name, label, unit).
+* Dimensions without coordinates have a range specification, and expand this data when loading it.
   This is especially useful for a dimension that is a repetition of the measurement. 
   It is also useful for linear sweeps. It saves storage space, but also adds semantics.
   Note: right now about 1/3 of the data in the core-tools database is just repetitions of values from 0 to 999.
   About 1/2 of the data consists of linearly increasing setpoint values. 
   Probably less than 1/6 of all stored data is a non-trivial sequence.
+  Idea: investigate if compression algorithms can help with these cases.
 * Implementation should provide an easy interface to write measurement data and to read measurement data.
-
-To be discussed / Optional:
-* Allow "partitioning" of dataset: raw and aggregated data stored in separate "files" to allow loading of only the aggregated data.
-* Tooling to (automatically) convert the stored data without losing information, e.g. "flat" sequential array to n-D storage, 
-  or Zarr to netcdf.
 
 Semantics (metadata): For data presentation, processing, searching, filtering
 * Standard list with quantity and unit names: rad, degrees, ... (Like standard for meteorological data)
