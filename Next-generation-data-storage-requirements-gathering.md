@@ -1,7 +1,5 @@
 This page is meant to collect notes that will eventually turn into a spec for next generation data storage within qcodes.
 
-Below is Sanders dump of ideas.
-
 Arguments to start design of new data store:
 * Current QCoDeS database storage is slow due to the fact that it writes to an sqlite DB file and exports data after the end of the measurement to a desired target format.
 * Current QCoDeS database storage is not optimized for storing large (multi-dimensional) arrays.
@@ -100,3 +98,14 @@ Implementation notes:
 * xarray zarr storage allows writing of slices along 1 dimension. 
   When writing some dimensions will have to be "flattened".
 * Backend formats to discuss: Database, hdf5, netcdf, zarr?
+
+***
+
+# Prototypes
+
+1. [Jens] Start with interfaces mocked and a diagram of how things work together, decoupling as much as possible
+1. [Sander] Try out simple things with xarray and zarr, and learn how things work at the low level, what performance is, and how we can build on top of it
+1. Investigate/clarify how to approach storing non-gridded data (e.g. sampled measurement, or scattered data) and reading it back
+1. Investigate how storage space can be saved with compression and what performance hit it adds for reading/storing. Consider zarr, netcdf4, hdf5, parquet/arrow.
+
+
