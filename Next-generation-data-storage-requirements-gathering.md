@@ -39,6 +39,7 @@ General:
 * Reliable storage: none or minimized data loss when measurement process is killed.
   - e.g. acceptable that the current chunk is missing, but the already-written dataset must still be valid (NOT corrupted).
 * It should be possible to load one variable without loading the whole dataset into memory first.
+* The data storage layer should be independent of ways the measurement can be implemented, however it has to support the various flavours seen in scientific exploratory work.
 
 Raw data requirements:
 * Storage should support multiple data shapes and ordering:
@@ -78,9 +79,10 @@ Semantics (metadata): For data presentation, processing, searching, filtering
 * Relations, dependencies between variables:
   - Measured variable that can be used on x-axis, e.g. Temperature.
 * Relation to other datasets
-* Grouping/Series, labelling/categories, 
+* Grouping/Series, labelling/categories
 
 Scenarios:
+* Support ad-hoc/simple measurements like qcodes' doNd (not only the elaborate cases)
 * Executing multi-qubit circuit with calibration steps on the fly. Store data with different dimensions.
 
 Design hints (or why not use xarray):
